@@ -1,0 +1,19 @@
+# Local secrets (API keys, tokens) - never commit these
+.env
+.env.*
+!.env.example
+
+# Personal data (CV, profile) - stays on this computer only
+profile/
+job_search_profile.md
+job_leads.md
+drafts/
+jobs/
+overview/
+
+# Bun
+node_modules/
+
+# Word backup copies (may contain personal data)
+*.wbk
+~$*

@@ -1,0 +1,151 @@
+{
+  "location": "Germany",
+  "language": "de",
+  "country": "de",
+  "queries": [
+    "Debitorenbuchhalter remote",
+    "Kreditorenbuchhalter remote",
+    "Finanzbuchhalter remote",
+    "accounts receivable remote",
+    "Accounts Payable remote"
+  ],
+  "queriesPerDay": 4,
+  "internationalQueries": {
+    "perDay": 2,
+    "searches": [
+      {
+        "country": "UK",
+        "location": "United Kingdom",
+        "gl": "uk",
+        "hl": "en",
+        "q": "remote accountant"
+      },
+      {
+        "country": "Netherlands",
+        "location": "Netherlands",
+        "gl": "nl",
+        "hl": "en",
+        "q": "remote accountant"
+      }
+    ]
+  },
+  "careerSiteSearch": {
+    "everyDays": 2,
+    "sites": [
+      "jobs.ashbyhq.com",
+      "jobs.personio.de",
+      "jobs.personio.com",
+      "boards.greenhouse.io",
+      "job-boards.greenhouse.io",
+      "job-boards.eu.greenhouse.io",
+      "jobs.lever.co",
+      "recruitee.com",
+      "join.com/companies",
+      "myworkdayjobs.com",
+      "bamboohr.com/careers",
+      "ats.rippling.com"
+    ],
+    "queries": [
+      "Buchhaltung remote",
+      "accountant remote",
+      "accounts payable remote"
+    ]
+  },
+  "roleWords": [
+    "buchhalt",
+    "kreditor",
+    "debitor",
+    "rechnungswesen",
+    "finanzbuchhalt",
+    "forderungsmanagement",
+    "accounts payable",
+    "accounts receivable",
+    "accounting",
+    "accountant",
+    "bookkeep",
+    "credit control",
+    "payable",
+    "receivable"
+  ],
+  "dropTitle": [
+    "junior",
+    "trainee",
+    "ausbildung",
+    "azubi",
+    "werkstudent",
+    "praktikum",
+    "praktikant",
+    "teamleit",
+    "team lead",
+    "teamlead",
+    "leiter",
+    "leitung",
+    "head of",
+    "developer",
+    "entwickler",
+    "engineer"
+  ],
+  "avoidIndustry": [
+    "tabak",
+    "tobacco",
+    "alkohol",
+    "alcohol",
+    "brauerei",
+    "brewery",
+    "spirituosen",
+    "rüstung",
+    "defence",
+    "defense",
+    "military",
+    "militär",
+    "bundeswehr"
+  ],
+  "remoteWords": [
+    "remote",
+    "homeoffice",
+    "home-office",
+    "home office",
+    "mobiles arbeiten",
+    "work from home",
+    "deutschlandweit",
+    "bundesweit"
+  ],
+  "jobBoards": {
+    "enabled": [
+      "We Work Remotely",
+      "Remote OK",
+      "Remotive",
+      "Himalayas",
+      "Working Nomads",
+      "Jobicy",
+      "Arbeitnow",
+      "goodjobs"
+    ],
+    "himalayasQueries": [
+      "accountant",
+      "accounts payable",
+      "accounts receivable",
+      "bookkeeper",
+      "credit controller"
+    ],
+    "goodjobsQueries": [
+      "Buchhaltung",
+      "Accounting"
+    ],
+    "arbeitnowPages": 3
+  },
+  "linkedinSearch": {
+    "queries": [
+      "accounts payable remote",
+      "accounts receivable remote",
+      "accountant remote",
+      "Buchhalter remote",
+      "bookkeeper remote"
+    ]
+  },
+  "askPartTime": false,
+  "dropRemoteLimitedTo": [],
+  "flagRemoteOnlyIn": [],
+  "hybridOkPlaces": [],
+  "watchCompanies": []
+}

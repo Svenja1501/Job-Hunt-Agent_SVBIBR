@@ -1,0 +1,58 @@
+name: daily-scrape
+on:
+  # Starts only by hand until you add the secrets SERPAPI_API_KEY and SEARCHAPI_API_KEY.
+  # To run it every day, add:
+  #   schedule:
+  #     - cron: "0 7 * * *"   # 07:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: daily-scrape
+env:
+  TZ: Europe/Berlin
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      # jobs/seen.json remembers ads already found, so each day only new ones are reported;
+      # jobs/discovered-companies.json remembers companies found by the career-site search.
+      - name: Restore seen ads
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            jobs/seen.json
+            jobs/discovered-companies.json
+          key: scrape-seen-${{ github.run_id }}
+          restore-keys: scrape-seen-
+      - name: Scrape Google Jobs
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+          SEARCHAPI_API_KEY: ${{ secrets.SEARCHAPI_API_KEY }}
+        run: |
+          mkdir -p jobs
+          set -o pipefail
+          bun run scrape 2>&1 | tee -a jobs/scrape.log
+      - name: Save seen ads
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            jobs/seen.json
+            jobs/discovered-companies.json
+          key: scrape-seen-${{ github.run_id }}
+      # Results are downloaded locally with `bun run fetch-jobs`.
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scrape-${{ github.run_id }}
+          path: |
+            jobs/*.md
+            jobs/scrape.log
+            jobs/discovered-companies.json
+          if-no-files-found: ignore
+          retention-days: 30

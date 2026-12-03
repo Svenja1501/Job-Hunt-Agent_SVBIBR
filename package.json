@@ -1,0 +1,18 @@
+{
+  "name": "job-hunt-agent",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scrape": "bun scripts/scrape.ts",
+    "fetch-jobs": "bun scripts/fetch-jobs.ts",
+    "overview": "bun scripts/overview.ts",
+    "test": "bun test",
+    "word": "bun scripts/word.ts",
+    "letter": "bun scripts/letter.ts",
+    "handcheck": "bun scripts/handcheck.ts"
+  },
+  "dependencies": {
+    "docx": "9.5.1",
+    "jszip": "3.10.1"
+  }
+}
